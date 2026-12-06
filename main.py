@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Система учёта обучения персонала",
-    description="ЛР2: структура приложения по контекстам (микросервисный каркас)",
+    description="ЛР3: подключение БД SQLite, Session, CRUD",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -42,7 +42,7 @@ app.include_router(notif_router)
 
 @app.get("/")
 def root():
-    return {"service": "learning-system", "lab": 2, "status": "ok"}
+    return {"service": "learning-system", "lab": 3, "status": "ok"}
 
 
 if __name__ == "__main__":

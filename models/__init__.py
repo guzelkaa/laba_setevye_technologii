@@ -26,6 +26,16 @@ class Course(SQLModel, table=True):
     created_at: Optional[datetime] = Field(default_factory=datetime.utcnow)
 
 
+class CourseUpdate(SQLModel):
+    """Тело для PUT (как EventUpdate в ПЗ №7)."""
+    title: Optional[str] = None
+    description: Optional[str] = None
+    type: Optional[str] = None
+    category: Optional[str] = None
+    duration_modules: Optional[int] = None
+    is_active: Optional[bool] = None
+
+
 class Assignment(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     employee_id: int
